@@ -1,0 +1,28 @@
+name: DevSecOps Pipeline
+
+on: [push]
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Bandit Scan
+        run: |
+          pip install bandit
+          bandit -r .
+
+      - name: Dependency Scan
+        run: |
+          pip install safety
+          safety check
+
+      - name: Build Docker Image
+        run: docker build -t flask-secure .
+
+      - name: Trivy Scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: flask-secure
