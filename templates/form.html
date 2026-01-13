@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formulaire sécurisé</title>
+</head>
+<body>
+  <h2>Formulaire sécurisé (CSRF)</h2>
+
+  <form method="POST" action="/submit">
+    <label>Identifiant (Nom.Prénom) :</label><br />
+    <input type="text" name="identifiant" placeholder="Benali.Ahmed" required /><br /><br />
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <button type="submit">Envoyer</button>
+  </form>
+</body>
+</html>
