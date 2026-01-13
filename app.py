@@ -1,22 +1,31 @@
 from flask import Flask, render_template, request, session, abort
 import secrets
 import re
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "super_secret_key"
+
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 @app.route("/", methods=["GET"])
 def form():
-    token = secrets.token_hex(16)
-    session["csrf_token"] = token
-    return render_template("form.html", csrf_token=token)
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_hex(16)
+
+    return render_template(
+        "form.html",
+        csrf_token=session["csrf_token"]
+    )
 
 @app.route("/submit", methods=["POST"])
 def submit():
     token_form = request.form.get("csrf_token")
     token_session = session.get("csrf_token")
 
-    if not token_form or not token_session or token_form != token_session:
+    if not token_form or token_form != token_session:
         abort(403)
 
     identifiant = request.form.get("identifiant", "")

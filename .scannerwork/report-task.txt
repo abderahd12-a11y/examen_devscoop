@@ -2,5 +2,5 @@ projectKey=Flask-Security-Project
 serverUrl=http://localhost:9000
 serverVersion=25.12.0.117093
 dashboardUrl=http://localhost:9000/dashboard?id=Flask-Security-Project
-ceTaskId=5abaec8c-aa21-4cf5-86ed-33efeab18da5
-ceTaskUrl=http://localhost:9000/api/ce/task?id=5abaec8c-aa21-4cf5-86ed-33efeab18da5
+ceTaskId=d0ec3dcb-2838-427c-9306-80dcc5ef0a24
+ceTaskUrl=http://localhost:9000/api/ce/task?id=d0ec3dcb-2838-427c-9306-80dcc5ef0a24
